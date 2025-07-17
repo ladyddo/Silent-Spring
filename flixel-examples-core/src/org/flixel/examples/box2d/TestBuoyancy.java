@@ -8,7 +8,6 @@ import org.flixel.plugin.flxbox2d.collision.shapes.B2FlxCircle;
 import org.flixel.plugin.flxbox2d.collision.shapes.B2FlxPolygon;
 import org.flixel.plugin.flxbox2d.collision.shapes.B2FlxSprite;
 import org.flixel.plugin.flxbox2d.controllers.B2BuoyancyController;
-import org.flixel.plugin.flxbox2d.controllers.B2Controller;
 
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 
@@ -17,9 +16,7 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
  * @author Ka Wing Chin
  */
 public class TestBuoyancy extends Test
-{
-	private B2Controller _controller;
-	
+{	
 	@Override
 	public void create()
 	{
@@ -33,7 +30,7 @@ public class TestBuoyancy extends Test
 		bc.mLinearDrag = 5;
 		bc.mAngularDrag = 2;
 		bc.mGravity.set(0, 9.8f);
-		_controller = bc;
+		B2FlxB.addController(bc);
 		
 		FixtureDef fd = new FixtureDef();
 		fd.density = 1;
@@ -141,9 +138,8 @@ public class TestBuoyancy extends Test
 		B2FlxB.getBodies();
 		for(i = 0; i < length; i++)
 		{
-			_controller.addBody(B2FlxB.bodies.get(i));
+			bc.addBody(B2FlxB.bodies.get(i));
 		}
-		B2FlxB.addController(_controller);
 		
 		// Draw water line
 		FlxSprite water = new FlxSprite(0, 200);

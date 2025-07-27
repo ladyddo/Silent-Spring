@@ -7,7 +7,6 @@ import org.flixel.FlxState;
 import org.flixel.FlxText;
 import org.flixel.FlxU;
 import org.flixel.event.IFlxButton;
-import org.flixel.plugin.flxbox2d.B2FlxState;
 
 import com.badlogic.gdx.utils.Array;
 
@@ -59,7 +58,7 @@ public class Test extends FlxState
 		{
 			try
 			{				
-				FlxG.switchState((B2FlxState)tests.get(currentTest).newInstance());
+				FlxG.switchState(tests.get(currentTest).newInstance());
 			}
 			catch(Exception e)
 			{
